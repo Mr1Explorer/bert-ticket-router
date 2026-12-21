@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>工单分流台 · 电商客服</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2l2 8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4zM2 14h6l2 3h4l2-3h6M8 8h8M9 11h6"/></symbol>
+  <symbol id="stats" viewBox="0 0 24 24"><path d="M3 3v17a1 1 0 0 0 1 1h17M8 16v-5m5 5V4m5 12V8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3ZM11 13l10-10"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 3-3 4 4-3 3-4-4Zm0 0L5 15l-1 5 5-1L19 9M4 4h6M3 4v6m11 11h7v-7"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><path d="M5 19v-5c0-3 2-4 4-4h6m-3-3 3 3-3 3M5 5v9m0 0c0 3 2 4 4 4h12m-3-3 3 3-3 3"/><circle cx="5" cy="4" r="2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5m1-12v7h-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap headrow">
+    <a class="brand" href="#desk"><img src="/static/mark.svg" alt="" width="34" height="34">工单分流台</a>
+    <nav aria-label="工作区">
+      <a href="#desk" class="active"><svg><use href="#inbox"/></svg>工单处理</a>
+      <a href="#report"><svg><use href="#stats"/></svg>实验报告</a>
+    </nav>
+    <div class="health"><i id="lamp"></i><span id="health">连接中</span></div>
+    <button class="icon" id="help" aria-label="查看使用说明" title="使用说明"><svg><use href="#info"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+<section id="desk">
+  <div class="page-title">
+    <div><h1>工单处理</h1><p>根据买家消息识别主要诉求，低置信度工单交给人工复核。</p></div>
+    <span class="mode" id="engine">本地推理</span>
+  </div>
+  <div class="twocol">
+    <form class="card compose" id="form">
+      <div class="cardhead"><h2><svg><use href="#edit"/></svg><label for="message">买家消息</label></h2><button type="button" class="link" id="clear">清空</button></div>
+      <div class="input-wrap">
+        <textarea id="message" maxlength="500" required placeholder="输入一条售前、物流或售后问题…">退回去的鞋子商家已经签收了，钱怎么还没退到我的卡上？</textarea>
+        <span id="counter"></span>
+      </div>
+      <div class="examples"><b>试一试</b><button type="button" data-sample="0">取消订单</button><button type="button" data-sample="1">取消退货</button><button type="button" data-sample="2">取消退款</button><button type="button" data-sample="3">模糊诉求</button></div>
+      <div class="compose-bottom"><small>仅在本机保存，请使用示例数据</small>
+        <button class="primary" type="submit" id="submit" disabled><svg><use href="#send"/></svg>创建工单</button></div>
+    </form>
+    <section class="card prediction" aria-label="实时预测">
+      <div class="cardhead"><h2><svg><use href="#branch"/></svg>分流建议</h2><span class="tag" id="action">识别中</span></div>
+      <div id="result" aria-live="polite"><p class="empty">正在读取模型…</p></div>
+    </section>
+  </div>
+  <section class="card queue">
+    <div class="cardhead">
+      <h2><svg><use href="#inbox"/></svg>工单队列</h2>
+      <div class="tools"><button class="secondary" id="seed"><svg><use href="#plus"/></svg>载入示例</button>
+      <button class="icon" id="refresh" title="刷新队列" aria-label="刷新队列"><svg><use href="#refresh"/></svg></button></div>
+    </div>
+    <div class="filters" aria-label="筛选工单">
+      <button data-state="all" class="active">全部 <span>0</span></button><button data-state="review">需复核 <span>0</span></button><button data-state="routed">已分流 <span>0</span></button><button data-state="reviewed">已复核 <span>0</span></button>
+    </div>
+    <div class="scroll">
+      <table id="tickets"><thead><tr><th>时间</th><th>买家消息</th><th>模型判断</th><th>置信度</th><th>当前队列</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div id="nothing" class="empty"><svg><use href="#inbox"/></svg><span>队列为空。创建一张工单，或载入 4 条示例体验分流。</span></div>
+    <div class="pager" hidden><button id="prev" class="secondary">上一页</button><span id="page"></span><button id="next" class="secondary">下一页</button></div>
+  </section>
+</section>
+<section id="report" hidden>
+  <div class="page-title"><div><h1>实验报告</h1><p>京东公开脱敏对话 · AI 辅助标注 · 独立测试集 · 单句 13 分类</p></div><span class="mode">离线评测</span></div>
+  <p class="report-version" id="versionNote"></p>
+  <div id="metrics"></div>
+  <div class="twocol report-grid">
+    <section class="card"><div class="cardhead"><h2>模型对比</h2><small>Macro-F1</small></div><div id="models"></div></section>
+    <section class="card"><div class="cardhead"><h2>哪些工单交给了人工</h2></div><div id="distribution"></div></section>
+  </div>
+  <section class="card class-report">
+    <div class="cardhead"><h2>类别明细</h2><select id="which" aria-label="选择查看的模型"></select></div>
+    <p>每类单独计算 F1 后取平均，样本少的类别也有同样的权重。</p>
+    <div class="scroll"><table><thead><tr><th>诉求类别</th><th>样本数</th><th>精确率</th><th>召回率</th><th>F1</th><th>最常误判为</th></tr></thead><tbody id="classes"></tbody></table></div>
+  </section>
+</section>
+<footer><span>电商客服 · 本地演示</span><span>工单仅写入本地队列，不会提交到电商平台</span></footer>
+</main>
+<dialog id="detail">
+  <form method="dialog" class="cardhead"><h2>工单详情</h2><button class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button></form>
+  <div id="ticketInfo"></div>
+  <form id="approve">
+    <label for="choice">确认诉求类别</label>
+    <select id="choice" required></select>
+    <div class="modal-bottom"><small id="outcome"></small><button class="primary" type="submit">确认复核</button></div>
+  </form>
+</dialog>
+<dialog id="about">
+  <form method="dialog" class="cardhead"><h2>如何体验</h2><button class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button></form>
+  <ol><li>输入消息即可看到预测。只有点击“创建工单”才会保存当前消息。</li><li>点击“载入示例”加入四条虚构工单。重复点击不会重复入库。</li><li>在“需复核”中选择正确的类别并确认。原始预测和复核结论会分别保留。</li><li>“实验报告”展示固定测试集的结果，与你在本机录入的工单无关。</li></ol>
+  <p>这是个人项目演示。请勿输入真实姓名、电话、详细地址、支付资料等个人信息。模型可能误判，不执行退款、发货等操作。</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

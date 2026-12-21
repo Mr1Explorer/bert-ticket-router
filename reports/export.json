@@ -1,0 +1,70 @@
+{
+  "bert": {
+    "n": 32,
+    "max_abs_logit_error": 6.198883056640625e-06,
+    "bytes": 409392169
+  },
+  "bert_int8": {
+    "bytes": 153415109,
+    "fp32_validation_macro_f1": 0.9146251896175641,
+    "n": 400,
+    "variants": [
+      {
+        "file": "int8_0_0.onnx",
+        "ops": [
+          "MatMul"
+        ],
+        "per_channel": false,
+        "reduce_range": true,
+        "bytes": 152996120,
+        "agreement": 310,
+        "validation_accuracy": 0.7425,
+        "validation_macro_f1": 0.711349191409733
+      },
+      {
+        "file": "int8_0_1.onnx",
+        "ops": [
+          "MatMul",
+          "Gather"
+        ],
+        "per_channel": false,
+        "reduce_range": true,
+        "bytes": 103134441,
+        "agreement": 312,
+        "validation_accuracy": 0.7425,
+        "validation_macro_f1": 0.7126511871536193
+      },
+      {
+        "file": "int8_1_0.onnx",
+        "ops": [
+          "MatMul"
+        ],
+        "per_channel": true,
+        "reduce_range": true,
+        "bytes": 153415109,
+        "agreement": 394,
+        "validation_accuracy": 0.9125,
+        "validation_macro_f1": 0.9147069172135172
+      },
+      {
+        "file": "int8_1_1.onnx",
+        "ops": [
+          "MatMul",
+          "Gather"
+        ],
+        "per_channel": true,
+        "reduce_range": true,
+        "bytes": 103553430,
+        "agreement": 394,
+        "validation_accuracy": 0.9025,
+        "validation_macro_f1": 0.8957797269130853
+      }
+    ],
+    "selected": "int8_1_0.onnx"
+  },
+  "student": {
+    "n": 32,
+    "max_abs_logit_error": 2.384185791015625e-06,
+    "bytes": 1574090
+  }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 431" role="img" aria-labelledby="headline detail">
+<title id="headline">800 条测试消息的两级分流路径</title>
+<desc id="detail">172 条由小模型直接分流，618 条交给 BERT 复判，10 条直接复核。共自动分对 495 条，自动分错 14 条，人工复核 291 条。</desc>
+<style>
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1a304b;font-size:17px}
+.alt{fill:#526680;font-size:15px}.key{font-weight:650}.n{font-size:34px;font-weight:700;letter-spacing:-1px}.blue{fill:#254cca}.teal{fill:#027960}.amber{fill:#9c530f}.light{fill:#fff}
+</style>
+<rect x="1" y="1" width="1078" height="429" rx="18" fill="#f6f8fc" stroke="#dfe6f1"/>
+<text x="32" y="43" class="key" style="font-size:22px">从分类建议到工单分流</text>
+<text x="1048" y="42" class="alt" text-anchor="end">独立测试集　/　单句 13 分类　/　AI 辅助标注</text>
+<g stroke="#a2b6d6" stroke-width="2" fill="none">
+<path d="M225 192H264V106H302M264 192H302M264 192V278H302"/>
+<path d="M625 106H678M625 192H678M625 278H678"/>
+<path d="m294 100 8 6-8 6m0 74 8 6-8 6m0 74 8 6-8 6m376-184 8 6-8 6m0 74 8 6-8 6m0 74 8 6-8 6"/>
+</g>
+<rect x="32" y="118" width="194" height="149" rx="14" fill="#16305a"/>
+<text x="129" y="157" class="light" text-anchor="middle">买家消息</text>
+<text x="129" y="202" class="n light" text-anchor="middle">800 条</text>
+<text x="129" y="237" text-anchor="middle" style="font-size:15px;fill:#d5e2ff">BiLSTM 初判</text>
+<g fill="white" stroke="#d9e2f1">
+<rect x="305" y="71" width="320" height="70" rx="12"/><rect x="305" y="157" width="320" height="70" rx="12"/><rect x="305" y="243" width="320" height="70" rx="12"/>
+<rect x="681" y="71" width="367" height="70" rx="12"/><rect x="681" y="157" width="367" height="70" rx="12"/><rect x="681" y="243" width="367" height="70" rx="12"/>
+</g>
+<text x="326" y="99" class="key blue">小模型直接分流</text>
+<text x="326" y="123" class="alt">业务类且置信度 ≥ 97.5%</text>
+<text x="603" y="112" text-anchor="end" class="key">172 条</text>
+<text x="326" y="185" class="key blue">BERT 复判</text>
+<text x="326" y="209" class="alt">业务类且置信度 ≥ 92% 才分流</text>
+<text x="603" y="198" text-anchor="end" class="key">618 条</text>
+<text x="326" y="271" class="key blue">规则直接送审</text>
+<text x="326" y="295" class="alt">疑似多诉求或要求人工</text>
+<text x="603" y="284" text-anchor="end" class="key">10 条</text>
+<text x="701" y="112"><tspan class="key teal">171 正确</tspan><tspan dx="18" class="key amber">1 错误</tspan></text>
+<text x="701" y="198"><tspan class="key teal">324 正确</tspan><tspan dx="18" class="key amber">13 错误</tspan><tspan dx="18">281 需复核</tspan></text>
+<text x="701" y="284">10 需复核</text>
+<path d="M32 340H1048" stroke="#d9e2f1"/>
+<text x="32" y="380" class="key">自动分流 509 条</text>
+<text x="32" y="404" class="alt">覆盖率 63.6%</text>
+<text x="394" y="380" class="key teal">其中 495 条正确、14 条错误</text>
+<text x="394" y="404" class="alt">自动部分准确率 97.25%</text>
+<text x="813" y="380" class="key">人工复核 291 条</text>
+<text x="813" y="404" class="alt">占全部测试消息的 36.4%</text>
+</svg>

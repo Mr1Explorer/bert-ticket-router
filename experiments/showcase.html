@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>电商工单分流 · 离线实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#244ed2;--ink:#152945;--muted:#54667e;--line:#dfe6f1;--pale:#f1f5fb;--teal:#08755c;--ochre:#a0500d}
+body{margin:0;background:#f6f8fc;font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1110px,92vw);margin:auto}
+nav,.flex,.row,.buttons,.section-heading,.route,.legend{display:flex;align-items:center;gap:12px}
+nav{height:65px;font-size:17px;font-weight:650;gap:10px}
+nav svg{width:32px;height:32px}
+nav span{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.1vw,37px);line-height:1.35;letter-spacing:-1.1px;margin:7px 0 10px}
+h2{font-size:21px;letter-spacing:-.4px}
+h3{font-size:16px}
+p,small{color:var(--muted)}
+small{font-size:13px}
+.lead{margin:39px 0 24px}
+.eyebrow,.index{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:1.5px}
+.eyebrow{display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";height:2px;width:21px;background:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 6px #152e5903;min-width:0}
+.panel{padding:24px}
+.buttons{flex-wrap:wrap;gap:8px}
+button,select{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);border:1px solid #d9e1ed;background:white;border-radius:8px;padding:7px 12px;max-width:100%}
+button:hover,select:hover{border-color:#648af8}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,select:focus-visible{outline:3px solid #85a6ff;outline-offset:3px}
+.flex,.section-heading,.row{justify-content:space-between}
+#sample-list{min-width:0;flex:1;text-overflow:ellipsis}
+.flex{flex-wrap:wrap}
+.pick{margin-top:15px}
+.quote{font-size:19px;line-height:1.7;min-height:99px;padding:15px 17px;background:var(--pale);border-radius:10px;margin:18px 0 13px;display:flex;align-items:center}
+#topic{font-size:14px;color:var(--muted)}
+#topic strong{color:var(--ink)}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;color:var(--teal);background:#e1f7ee}
+.pill.manual{color:var(--ochre);background:#fff0d9}
+.route{margin:17px 0;flex-wrap:wrap;font-size:20px;line-height:1.42;font-weight:680;gap:10px}
+.route b{color:#8da1bd;font-weight:400}
+.route strong{color:var(--blue)}
+.track{height:8px;background:#eff3f9;border-radius:9px;overflow:hidden;display:flex}
+.track i{height:100%;display:block;background:var(--blue);border-radius:5px}
+.bar{display:grid;align-items:center;gap:12px;font-size:14px;grid-template-columns:125px 1fr 63px;margin:10px 0}
+.bar b{text-align:right;font-weight:600}
+#scores .bar:not(:first-child) .track i{background:#adc2ed}
+.result-end{margin-top:18px;padding-top:13px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.section-heading{margin:34px 0 13px;flex-wrap:wrap}
+.index{margin-right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:18px 21px}
+.stat:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+.stat:first-child small{color:#c6d9fa}
+.stat b{display:block;font-size:30px;font-weight:670;line-height:1.5;letter-spacing:-.7px}
+.stats+.grid,.stats+.panel,.grid+.panel,main>.panel+.panel{margin-top:17px}
+.note{font-size:14px;color:#4c607d;line-height:1.8;background:#f2f6fd;border-radius:9px;padding:13px 15px;margin-top:15px}
+.policy{display:flex;gap:17px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.stack{height:19px;display:flex;border-radius:6px;overflow:hidden;margin:22px 0 12px}
+.stack div{height:100%}
+.legend{flex-wrap:wrap;font-size:13px;color:var(--muted);gap:8px 19px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.good{background:#068c75}
+.bad{background:#dd7728}
+.hold{background:#adc0dd}
+.sub{margin-top:6px;font-size:14px}
+#model-bars .bar{grid-template-columns:166px 1fr 55px;margin:9px 0}
+#model-bars .track i{background:#9bb5e3}
+#model-bars .key .track i{background:var(--blue)}
+#model-bars .quant .track i{background:#068c75}
+#model-bars{margin-top:17px}
+.row{font-size:14px;border-bottom:1px solid #e6ebf3;padding:11px 0}
+.row strong{color:var(--blue)}
+.scroll{overflow-x:auto;margin:14px -24px -6px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:left;font-size:14px}
+td,th{padding:10px 12px;border-top:1px solid #edf1f6}
+td:first-child,th:first-child{padding-left:24px}
+th{font-size:13px;font-weight:500;color:var(--muted);background:#f8fafd}
+tr:hover{background:#f6f9fd}
+.warn{color:var(--ochre);font-weight:600}
+footer{padding:22px 0 36px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:19px}.scroll{margin-left:-19px;margin-right:-19px}.lead{margin-top:25px}}
+@media(max-width:540px){body{font-size:14px}.buttons{gap:5px}button,select{font-size:13px;padding:6px 8px}.bar{grid-template-columns:108px 1fr 51px;font-size:13px;gap:7px}#model-bars .bar{grid-template-columns:141px 1fr 44px;font-size:12px}.stat{padding:13px}.stat b{font-size:25px}.stats{gap:8px}.stat small{font-size:12px}.quote{font-size:17px}.route{font-size:18px}nav{font-size:15px}nav span{font-size:11px}.section-heading{margin-top:24px}h2{font-size:19px}.panel{padding:16px}.scroll{margin-left:-16px;margin-right:-16px}}
+@media print{body{background:#fff}.panel,.stat,.grid,.stats{break-inside:avoid}.scroll{overflow:visible}nav,.buttons,button{display:none}main,footer{width:100%}}
+</style>
+</head>
+<body>
+<header><nav>
+<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#244ed2"/><path d="M8 12H14C20 12 19 28 26 28H32M28 24L32 28L28 32M8 28H14C20 28 19 12 26 12H32M28 8L32 12L28 16" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+电商工单分流<span>离线实验报告　/　13 类意图</span></nav></header>
+<main>
+<section class="lead">
+<div class="eyebrow">01　模型预测回放</div>
+<h1>同样是“取消”，工单该交给谁？</h1>
+<p>从 44 条自拟消息中选一句，查看真实模型当时给出的建议。这里回放已保存的结果，输入新消息请启动本地分流台。</p>
+</section>
+<noscript>请使用启用 JavaScript 的浏览器查看离线报告。</noscript>
+<section class="grid">
+<article class="panel">
+<div class="buttons" id="quick"></div>
+<div class="quote" id="text" aria-live="polite"></div>
+<div id="topic"></div>
+<div class="flex pick"><select id="sample-list" aria-label="选择自拟消息"></select><button id="next">下一条 →</button></div>
+</article>
+<article class="panel" aria-live="polite">
+<div class="flex"><h3>分流建议</h3><span class="pill" id="decision"></span></div>
+<div class="route" id="answer"></div><div id="scores"></div><div id="reason" class="result-end"></div>
+</article>
+</section>
+<section class="section-heading"><h2><span class="index">02</span>有多少工单可以自动分流？</h2><small>独立测试集 · AI 辅助标注 · 与上方演示样本分开</small></section>
+<div id="stats" class="stats" aria-live="polite"></div>
+<section class="panel">
+<div class="policy"><h3>切换已评测的分流策略</h3><div id="modes" class="buttons"></div></div>
+<div class="stack" id="stack"></div><div class="legend" id="legend"></div>
+<p class="sub" id="description"></p><p class="note" id="warning"></p>
+</section>
+<section class="section-heading"><h2><span class="index">03</span>选模型时，哪些差异值得关注？</h2><small>按 13 个类别等权计算 Macro-F1</small></section>
+<section class="grid">
+<article class="panel"><h3>所有测试消息的分类表现</h3><div id="model-bars"></div><p class="note" id="diff"></p></article>
+<article class="panel"><h3>BERT 量化前后</h3><div id="speed"></div><p class="note" id="bench-note"></p></article>
+</section>
+<section class="panel">
+<div class="flex"><h3>查看各类消息的误判情况</h3><select id="which" aria-label="选择查看的模型"></select></div>
+<p class="sub">按 F1 从低到高排序。最后一列展示该类最常被分到哪里。</p>
+<div class="scroll"><table><thead><tr><th>类别</th><th>样本数</th><th>精确率</th><th>召回率</th><th>F1</th><th>最常误判为</th></tr></thead><tbody id="details"></tbody></table></div>
+</section>
+</main>
+<footer>语料来自京东对话大赛公开基线。意图标签由 AI 辅助生成。指标均为独立测试集的离线分类结果或本机 CPU 计时。<br><span id="version"></span></footer>
+<script type="application/json" id="payload">{{DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("payload").textContent);
+const names={bert:"BERT · FP32",bert_int8:"BERT · INT8",cascade:"两级分流",distilled:"BiLSTM · 扩展蒸馏",hard:"BiLSTM · 硬标签",soft:"BiLSTM · 标签集蒸馏",logistic:"TF-IDF + 逻辑回归",fasttext:"FastText",random_forest:"随机森林",rules:"关键词规则"};
+const paths={student:"BiLSTM",teacher:"BERT INT8"};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(n,d=1)=>n==null?"—":(n*100).toFixed(d)+"%";
+const num=n=>n.toFixed(4);
+const total=data.n;
+const title=key=>esc(data.labels[key]);
+const bar=(text,v,detail,cls="")=>'<div class="bar '+cls+'"><span>'+esc(text)+'</span><div class="track"><i style="width:'+pct(v,3)+'"></i></div><b>'+esc(detail)+'</b></div>';
+function buttons(id,options,fn){
+  for(const [value,text] of options){
+    const b=document.createElement("button");
+    b.textContent=text;
+    b.dataset.choice=value;
+    b.onclick=()=>fn(value);
+    $(id).append(b);
+  }
+}
+function selected(id,value){
+  for(const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed",String(value)===b.dataset.choice);
+}
+function sample(index){
+  const s=data.samples[index],manual=s.action==="review";
+  $("sample-list").value=String(index);
+  selected("quick",index);
+  $("text").textContent=s.text;
+  $("topic").innerHTML="预期类别　<strong>"+(s.expected?title(s.expected):"按规则转人工")+"</strong>"+
+      (s.expected&&s.expected!==s.label?'　<span class="warn">模型误判</span>':"");
+  $("decision").textContent=manual?"需人工复核":"可自动分流";
+  $("decision").className="pill"+(manual?" manual":"");
+  $("answer").innerHTML=title(s.label)+"<b>→</b><strong>"+esc(s.queue)+"</strong>";
+  $("scores").innerHTML=s.top3.map(([id,score])=>bar(data.labels[id],score,pct(score))).join("");
+  $("reason").textContent=s.path.map(p=>paths[p]).join(" → ")+"　·　"+s.reason+"　·　分流阈值 "+(s.threshold>1?"关闭":pct(s.threshold));
+}
+function policy(kind){
+  selected("modes",kind);
+  const p=data.policies[kind], c=p.correct_auto, wrong=p.incorrect_auto;
+  const stats=[
+    ["自动分流覆盖率",pct(p.auto_coverage),p.auto+" / "+total+" 条自动分流"],
+    ["自动部分准确率",pct(p.precision,2),c+" / "+p.auto+" 条正确"],
+    ["需人工复核",p.review+" 条",pct(p.review/total)+" 的测试消息"],
+    ["全量 Macro-F1",num(p.f1),"包括建议复核的消息"]
+  ];
+  $("stats").innerHTML=stats.map(([k,v,note])=>'<div class="stat">'+k+'<b>'+v+'</b><small>'+note+'</small></div>').join("");
+  const pieces=[["good","自动分对",c],["bad","自动分错",wrong],["hold","人工复核",p.review]];
+  $("stack").innerHTML=pieces.map(([cls,,n])=>'<div class="'+cls+'" style="width:'+pct(n/total,4)+'"></div>').join("");
+  $("legend").innerHTML=pieces.map(([cls,text,n])=>'<span><i class="'+cls+'"></i>'+text+' '+n+' 条</span>').join("");
+  const path=kind==="cascade"?"小模型直接分流 "+p.early_auto+" 条，BERT 复判 "+p.teacher_calls+" 条，其余 "+(total-p.early_auto-p.teacher_calls)+" 条由规则直接送审。":
+    kind==="teacher"?"全部消息由 INT8 BERT 判断，超过分流门槛且未触发复核条件的工单自动分流。":"每条消息只经过 BiLSTM，速度快，可自动处理的范围较小。";
+  $("description").textContent=path+" 该策略在验证样本上的平均推理时间为 "+p.latency.mean_ms.toFixed(2)+" ms。";
+  $("warning").textContent="自动部分准确率只统计被选中自动处理的 "+p.auto+" 条消息。"+
+     (kind==="cascade"?"分错的 "+wrong+" 条中，有 "+(data.errors.e||0)+" 条实际为履约异常。":"其中 "+p.unknown_routed+" 条实际为“其他或信息不足”，仍被自动分流。")+
+     "人工复核的消息不计入自动部分准确率。";
+}
+function details(){
+  const model=data.models[$("which").value], keys=Object.keys(data.labels);
+  $("details").innerHTML=keys.map((key,i)=>{
+    const row=model.per_label[key];
+    const other=model.confusion[i].map((n,j)=>({n,j})).filter(v=>v.n&&v.j!==i).sort((a,b)=>b.n-a.n)[0];
+    const values=[title(key),row.support,pct(row.precision),pct(row.recall),num(row.f1),other?title(keys[other.j])+" · "+other.n+" 条":"—"];
+    return {f:row.f1,html:"<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>"};
+  }).sort((a,b)=>a.f-b.f).map(v=>v.html).join("");
+}
+function benchmark(){
+  const m=data.models, b=data.comparisons, a=data.latency.stats.bert_fp32,q=data.latency.stats.bert_int8;
+  const size=data.export.bert.bytes, compact=data.export.bert_int8.bytes;
+  const row=(title,values)=>'<div class="row"><span>'+title+'</span><strong>'+values+'</strong></div>';
+  const sorted=Object.keys(names).sort((left,right)=>m[right].macro_f1-m[left].macro_f1);
+  for(const k of sorted)$("which").add(new Option(names[k],k));
+  $("which").onchange=details;
+  $("which").value="bert";
+  details();
+  $("model-bars").innerHTML=sorted.map(k=>bar(names[k],m[k].macro_f1,num(m[k].macro_f1),k==="bert"?"key":k==="bert_int8"?"quant":"")).join("");
+  $("diff").textContent="BERT 的 Macro-F1 比验证集选出的传统基线 "+names[b.best_baseline_by_validation]+" 高 "+(b.bert_minus_baseline.delta*100).toFixed(2)+" 个百分点。扩展蒸馏与硬标签的分数接近，差值的 95% 区间包含零。";
+  $("speed").innerHTML=[
+    row("测试集 Macro-F1",num(m.bert.macro_f1)+" → "+num(m.bert_int8.macro_f1)),
+    row("ONNX 文件大小",(size/1e6).toFixed(1)+" → "+(compact/1e6).toFixed(1)+" MB"),
+    row("单条延迟 P50",a.p50_ms.toFixed(2)+" → "+q.p50_ms.toFixed(2)+" ms"),
+    row("单条延迟 P95",a.p95_ms.toFixed(2)+" → "+q.p95_ms.toFixed(2)+" ms"),
+    row("模型体积减少",pct(1-compact/size,2)),
+    row("P50 降幅",pct(1-q.p50_ms/a.p50_ms,2))
+  ].join("");
+  $("bench-note").textContent=data.latency.cpu+"，ONNX Runtime "+data.latency.onnxruntime+"。每种方案预热 "+data.latency.warmup_per_mode+" 次，再交错测量 "+data.latency.samples+" 条验证样本 × "+data.latency.repeats+" 轮，批大小为 1，包含清洗和分词，不含网络与数据库。";
+}
+for(const [i,s] of data.samples.entries()){
+  $("sample-list").add(new Option(String(i+1).padStart(2,"0")+"　"+s.text,String(i)));
+}
+$("sample-list").onchange=()=>sample(Number($("sample-list").value));
+$("next").onclick=()=>sample((Number($("sample-list").value)+1)%data.samples.length);
+buttons("quick",[[12,"取消订单"],[15,"取消退货"],[21,"取消退款"],[11,"误判案例"],[40,"多诉求"]],sample);
+buttons("modes",[["cascade","两级分流"],["teacher","仅 BERT"],["student","仅 BiLSTM"]],policy);
+sample(12);
+policy("cascade");
+benchmark();
+$("version").textContent="模型版本 "+data.version+"　·　所有内容均可离线查看";
+</script>
+</body>
+</html>

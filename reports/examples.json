@@ -1,0 +1,1096 @@
+{
+  "version": "1.0-23bb2fa3-23d40aa9",
+  "examples_sha256": "788abd00fab08bf941f7bf6bc9f2804240a3a49645d3af9cacb14a1fc4d31a6a",
+  "examples": [
+    {
+      "label": "s",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "s",
+          0.835026
+        ],
+        [
+          "d",
+          0.042422
+        ],
+        [
+          "x",
+          0.030137
+        ]
+      ]
+    },
+    {
+      "label": "s",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "仓储发货组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "s",
+          0.951997
+        ],
+        [
+          "c",
+          0.009968
+        ],
+        [
+          "f",
+          0.008814
+        ]
+      ]
+    },
+    {
+      "label": "s",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "仓储发货组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "s",
+          0.958903
+        ],
+        [
+          "c",
+          0.008616
+        ],
+        [
+          "g",
+          0.005485
+        ]
+      ]
+    },
+    {
+      "label": "d",
+      "action": "route",
+      "path": [
+        "student"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "配送调度组",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "d",
+          0.982693
+        ],
+        [
+          "s",
+          0.004489
+        ],
+        [
+          "a",
+          0.002422
+        ]
+      ]
+    },
+    {
+      "label": "d",
+      "action": "route",
+      "path": [
+        "student"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "配送调度组",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "d",
+          0.981663
+        ],
+        [
+          "s",
+          0.004973
+        ],
+        [
+          "e",
+          0.004534
+        ]
+      ]
+    },
+    {
+      "label": "d",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "d",
+          0.619365
+        ],
+        [
+          "r",
+          0.169009
+        ],
+        [
+          "g",
+          0.103907
+        ]
+      ]
+    },
+    {
+      "label": "e",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "物流核查组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "e",
+          0.960288
+        ],
+        [
+          "c",
+          0.006341
+        ],
+        [
+          "d",
+          0.005204
+        ]
+      ]
+    },
+    {
+      "label": "e",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "e",
+          0.752653
+        ],
+        [
+          "q",
+          0.127379
+        ],
+        [
+          "x",
+          0.04314
+        ]
+      ]
+    },
+    {
+      "label": "e",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "物流核查组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "e",
+          0.958115
+        ],
+        [
+          "a",
+          0.006802
+        ],
+        [
+          "r",
+          0.006799
+        ]
+      ]
+    },
+    {
+      "label": "a",
+      "action": "route",
+      "path": [
+        "student"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "订单服务组",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "a",
+          0.98151
+        ],
+        [
+          "x",
+          0.002536
+        ],
+        [
+          "e",
+          0.002247
+        ]
+      ]
+    },
+    {
+      "label": "a",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "a",
+          0.855353
+        ],
+        [
+          "x",
+          0.055099
+        ],
+        [
+          "r",
+          0.027693
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "信息不足或其他诉求",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "x",
+          0.797666
+        ],
+        [
+          "a",
+          0.093552
+        ],
+        [
+          "c",
+          0.01794
+        ]
+      ]
+    },
+    {
+      "label": "c",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "订单服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "c",
+          0.972641
+        ],
+        [
+          "i",
+          0.005207
+        ],
+        [
+          "m",
+          0.003132
+        ]
+      ]
+    },
+    {
+      "label": "c",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "订单服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "c",
+          0.956186
+        ],
+        [
+          "f",
+          0.006433
+        ],
+        [
+          "i",
+          0.006196
+        ]
+      ]
+    },
+    {
+      "label": "c",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "订单服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "c",
+          0.969079
+        ],
+        [
+          "i",
+          0.004515
+        ],
+        [
+          "x",
+          0.004045
+        ]
+      ]
+    },
+    {
+      "label": "r",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "退换服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "r",
+          0.969247
+        ],
+        [
+          "x",
+          0.007178
+        ],
+        [
+          "c",
+          0.006254
+        ]
+      ]
+    },
+    {
+      "label": "r",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "退换服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "r",
+          0.979957
+        ],
+        [
+          "x",
+          0.00329
+        ],
+        [
+          "d",
+          0.002914
+        ]
+      ]
+    },
+    {
+      "label": "r",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "退换服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "r",
+          0.975283
+        ],
+        [
+          "f",
+          0.004368
+        ],
+        [
+          "c",
+          0.004022
+        ]
+      ]
+    },
+    {
+      "label": "q",
+      "action": "route",
+      "path": [
+        "student"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "技术售后组",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "q",
+          0.991828
+        ],
+        [
+          "g",
+          0.003908
+        ],
+        [
+          "e",
+          0.001354
+        ]
+      ]
+    },
+    {
+      "label": "q",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "技术售后组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "q",
+          0.955484
+        ],
+        [
+          "g",
+          0.009948
+        ],
+        [
+          "x",
+          0.006639
+        ]
+      ]
+    },
+    {
+      "label": "q",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "技术售后组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "q",
+          0.957756
+        ],
+        [
+          "g",
+          0.010855
+        ],
+        [
+          "x",
+          0.006503
+        ]
+      ]
+    },
+    {
+      "label": "f",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "退款核算组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "f",
+          0.964711
+        ],
+        [
+          "c",
+          0.011269
+        ],
+        [
+          "m",
+          0.003754
+        ]
+      ]
+    },
+    {
+      "label": "f",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "退款核算组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "f",
+          0.964672
+        ],
+        [
+          "m",
+          0.006822
+        ],
+        [
+          "c",
+          0.00545
+        ]
+      ]
+    },
+    {
+      "label": "f",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "f",
+          0.911795
+        ],
+        [
+          "m",
+          0.043715
+        ],
+        [
+          "c",
+          0.006487
+        ]
+      ]
+    },
+    {
+      "label": "i",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "发票服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "i",
+          0.968618
+        ],
+        [
+          "m",
+          0.004717
+        ],
+        [
+          "r",
+          0.004156
+        ]
+      ]
+    },
+    {
+      "label": "i",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "发票服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "i",
+          0.97101
+        ],
+        [
+          "m",
+          0.005688
+        ],
+        [
+          "p",
+          0.003648
+        ]
+      ]
+    },
+    {
+      "label": "i",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "发票服务组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "i",
+          0.96719
+        ],
+        [
+          "m",
+          0.007362
+        ],
+        [
+          "c",
+          0.004667
+        ]
+      ]
+    },
+    {
+      "label": "p",
+      "action": "route",
+      "path": [
+        "student"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "价格权益组",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "p",
+          0.981085
+        ],
+        [
+          "c",
+          0.003482
+        ],
+        [
+          "f",
+          0.002672
+        ]
+      ]
+    },
+    {
+      "label": "p",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "价格权益组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "p",
+          0.929947
+        ],
+        [
+          "c",
+          0.026455
+        ],
+        [
+          "m",
+          0.010315
+        ]
+      ]
+    },
+    {
+      "label": "p",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "价格权益组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "p",
+          0.962794
+        ],
+        [
+          "m",
+          0.008794
+        ],
+        [
+          "c",
+          0.006651
+        ]
+      ]
+    },
+    {
+      "label": "g",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "商品咨询组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "g",
+          0.963318
+        ],
+        [
+          "s",
+          0.007211
+        ],
+        [
+          "q",
+          0.00612
+        ]
+      ]
+    },
+    {
+      "label": "g",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "商品咨询组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "g",
+          0.960359
+        ],
+        [
+          "q",
+          0.008681
+        ],
+        [
+          "x",
+          0.006542
+        ]
+      ]
+    },
+    {
+      "label": "g",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "商品咨询组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "g",
+          0.95998
+        ],
+        [
+          "q",
+          0.010647
+        ],
+        [
+          "x",
+          0.009355
+        ]
+      ]
+    },
+    {
+      "label": "m",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "置信度低于分流门槛",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "m",
+          0.724383
+        ],
+        [
+          "f",
+          0.076456
+        ],
+        [
+          "p",
+          0.061047
+        ]
+      ]
+    },
+    {
+      "label": "m",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "支付支持组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "m",
+          0.935956
+        ],
+        [
+          "i",
+          0.013148
+        ],
+        [
+          "f",
+          0.008591
+        ]
+      ]
+    },
+    {
+      "label": "m",
+      "action": "route",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "达到自动分流门槛",
+      "queue": "支付支持组",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "m",
+          0.938983
+        ],
+        [
+          "i",
+          0.013093
+        ],
+        [
+          "f",
+          0.007941
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "信息不足或其他诉求",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "x",
+          0.97322
+        ],
+        [
+          "q",
+          0.004979
+        ],
+        [
+          "g",
+          0.003707
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "信息不足或其他诉求",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "x",
+          0.959816
+        ],
+        [
+          "r",
+          0.007049
+        ],
+        [
+          "p",
+          0.006412
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student",
+        "teacher"
+      ],
+      "reason": "信息不足或其他诉求",
+      "queue": "人工复核",
+      "threshold": 0.92,
+      "top3": [
+        [
+          "x",
+          0.956387
+        ],
+        [
+          "r",
+          0.008757
+        ],
+        [
+          "g",
+          0.006396
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student"
+      ],
+      "reason": "用户要求人工服务",
+      "queue": "人工复核",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "x",
+          0.975833
+        ],
+        [
+          "r",
+          0.008571
+        ],
+        [
+          "d",
+          0.004343
+        ]
+      ]
+    },
+    {
+      "label": "i",
+      "action": "review",
+      "path": [
+        "student"
+      ],
+      "reason": "可能包含多个诉求",
+      "queue": "人工复核",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "i",
+          0.827302
+        ],
+        [
+          "a",
+          0.107191
+        ],
+        [
+          "c",
+          0.010899
+        ]
+      ]
+    },
+    {
+      "label": "x",
+      "action": "review",
+      "path": [
+        "student"
+      ],
+      "reason": "有效信息过短",
+      "queue": "人工复核",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "x",
+          0.909429
+        ],
+        [
+          "g",
+          0.029084
+        ],
+        [
+          "d",
+          0.028532
+        ]
+      ]
+    },
+    {
+      "label": "p",
+      "action": "review",
+      "path": [
+        "student"
+      ],
+      "reason": "可能包含多个诉求",
+      "queue": "人工复核",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "p",
+          0.823002
+        ],
+        [
+          "r",
+          0.081963
+        ],
+        [
+          "f",
+          0.04203
+        ]
+      ]
+    },
+    {
+      "label": "r",
+      "action": "review",
+      "path": [
+        "student"
+      ],
+      "reason": "文本超出训练长度",
+      "queue": "人工复核",
+      "threshold": 0.975,
+      "top3": [
+        [
+          "r",
+          0.366389
+        ],
+        [
+          "f",
+          0.145605
+        ],
+        [
+          "c",
+          0.128264
+        ]
+      ]
+    }
+  ]
+}

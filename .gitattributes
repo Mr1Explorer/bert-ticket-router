@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.cmd text eol=crlf
+reports/index.html linguist-generated=true

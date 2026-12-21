@@ -1,0 +1,55 @@
+{
+  "model": "google-bert/bert-base-chinese",
+  "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+  "epochs": 5,
+  "seed": 3407,
+  "batch": 16,
+  "accumulate": 2,
+  "lr": 3e-05,
+  "head_lr": 0.0001,
+  "max_len": 72,
+  "device": "NVIDIA GeForce GTX 1650",
+  "torch": "2.8.0+cu126",
+  "parameters": 102277645,
+  "trainable": 102277645,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6218621170520782,
+      "validation_macro_f1": 0.8588260192458284,
+      "validation_accuracy": 0.8575,
+      "elapsed_s": 56.09
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5180764392018318,
+      "validation_macro_f1": 0.8888049783930791,
+      "validation_accuracy": 0.8975,
+      "elapsed_s": 112.33
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.26733591556549074,
+      "validation_macro_f1": 0.9087815377392702,
+      "validation_accuracy": 0.905,
+      "elapsed_s": 177.07
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.12631556749343872,
+      "validation_macro_f1": 0.9146251896175641,
+      "validation_accuracy": 0.9125,
+      "elapsed_s": 343.95
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06342618403024972,
+      "validation_macro_f1": 0.9092802208206835,
+      "validation_accuracy": 0.9125,
+      "elapsed_s": 522.98
+    }
+  ],
+  "best_epoch": 4,
+  "best_validation_macro_f1": 0.9146251896175641,
+  "max_allocated_mib": 2209.9
+}

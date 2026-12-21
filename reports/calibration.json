@@ -1,0 +1,57 @@
+{
+  "n": 400,
+  "min_auto": 40,
+  "target": 0.97,
+  "early_target": 0.985,
+  "temperature_diagnostics": {
+    "student": {
+      "nll_before": 0.5604686761055601,
+      "nll_after": 0.5372193130061025,
+      "ece_before": 0.06853115786189194,
+      "ece_after": 0.03158963016775615
+    },
+    "teacher": {
+      "nll_before": 0.4010177892870378,
+      "nll_after": 0.394302871145035,
+      "ece_before": 0.04076057958475081,
+      "ece_after": 0.02997290853365616
+    }
+  },
+  "results": {
+    "student": {
+      "accepted": 188,
+      "correct": 184,
+      "coverage": 0.47,
+      "precision": 0.9787234042553191
+    },
+    "teacher": {
+      "accepted": 273,
+      "correct": 265,
+      "coverage": 0.6825,
+      "precision": 0.9706959706959707
+    },
+    "early": {
+      "accepted": 90,
+      "correct": 89,
+      "coverage": 0.225,
+      "precision": 0.9888888888888889
+    },
+    "cascade": {
+      "accepted": 268,
+      "correct": 260,
+      "coverage": 0.67,
+      "precision": 0.9701492537313433,
+      "teacher_calls": 309
+    }
+  },
+  "thresholds": {
+    "student": 0.945,
+    "teacher": 0.905,
+    "early": 0.975,
+    "fallback": 0.92
+  },
+  "temperatures": {
+    "student": 1.2264858439220303,
+    "teacher": 1.1199041223456419
+  }
+}

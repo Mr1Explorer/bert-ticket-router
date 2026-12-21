@@ -1,0 +1,12 @@
+-r requirements.txt
+torch==2.8.0
+transformers==4.45.0
+huggingface-hub==0.36.2
+safetensors==0.8.0
+scikit-learn==1.7.2
+joblib==1.6.0
+scipy==1.15.3
+fasttext-wheel==0.9.2
+requests==2.34.2
+rapidfuzz==3.14.3
+onnx==1.20.1

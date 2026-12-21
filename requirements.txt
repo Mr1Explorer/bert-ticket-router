@@ -1,0 +1,8 @@
+# Inference + local workbench, CPython 3.12 x64
+numpy==1.26.4
+onnxruntime==1.24.4
+tokenizers==0.20.3
+fastapi==0.168.3
+starlette==1.11.2
+pydantic==2.14.4
+uvicorn==0.58.0
